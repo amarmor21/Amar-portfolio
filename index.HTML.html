@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amar's Portfolio - Web Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* --- Custom Variables for Easy Styling --- */
+        :root {
+            --primary-bg: #111827;
+            /* Dark Slate Blue */
+            --secondary-bg: #1f2937;
+            /* Slightly Lighter Dark Slate */
+            --accent-color: #6366f1;
+            /* Indigo/Purple */
+            --text-color: #f9fafb;
+            /* Off-White */
+            --timeline-box-bg: #e5e7eb;
+            /* Light Gray for timeline boxes */
+            --timeline-text-color: #1f2937;
+            /* Dark text for light boxes */
+            --divider-color: #4b5563;
+            --font-family: 'Poppins', sans-serif;
+            --section-padding: 80px 10vw;
+        }
+
+        /* --- Base Styles and Reset --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            font-family: var(--font-family);
+        }
+
+        section {
+            padding: var(--section-padding);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .text-gray {
+            color: #9ca3af;
+            /* A more subtle gray */
+            display: block;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .purple {
+            color: var(--accent-color);
+        }
+
+        #element {
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+
+        /* --- Navigation Bar --- */
+        nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 70px;
+            /* Increased height */
+            background-color: var(--secondary-bg);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav .left {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li {
+            list-style: none;
+            margin: 0 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 1.05rem;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+            font-size: 1.05rem;
+            transform: translateY(-2px);
+        }
+
+        /* --- Divider --- */
+        main hr {
+            border: 0;
+            background: var(--divider-color);
+            height: 1.5px;
+            margin: 0 10vw;
+            /* Adjusted margin to match section padding */
+            opacity: 0.7;
+        }
+
+        /* --- 1. Home Section --- */
+        .first {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding-top: 100px;
+            padding-bottom: 100px;
+            min-height: calc(100vh - 70px);
+            gap: 40px;
+            flex-wrap: wrap-reverse;
+            /* Put image on top for mobile */
+        }
+
+        .leftSection {
+            font-size: 2.8rem;
+            line-height: 1.4;
+            text-align: left;
+            max-width: 500px;
+        }
+
+        .rightSection {
+            max-width: 350px;
+            text-align: center;
+        }
+
+        .rightSection img {
+            width: 100%;
+            border-radius: 50%;
+            border: 5px solid var(--accent-color);
+            box-shadow: 0 0 20px var(--accent-color);
+        }
+
+        .leftSection .btn {
+            padding: 12px;
+            background: #1e2167;
+            color: white;
+            border: 2px solid white;
+            border-radius: 6px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .leftSection .button {
+            padding: 50px 0;
+        }
+
+        /* --- 2. Experience Section (Timeline) --- */
+        .secondSection {
+            text-align: center;
+        }
+
+        .secondSection .box {
+            background: var(--secondary-bg);
+            /* Dark background */
+            border-radius: 10px;
+            padding: 50px 30px;
+            width: auto;
+            /* Allow box to size based on content */
+            height: auto;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 250px;
+            margin: 50px auto 0 auto;
+            max-width: 1000px;
+            overflow-x: auto;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .vertical {
+
+            position: relative;
+            height: 150px;
+            /* Vertical line length */
+            width: 2px;
+            background-color: var(--accent-color);
+            flex-shrink: 0;
+            margin-top: 50px;
+        }
+
+        .image-top {
+            width: 30px;
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 5px;
+            background: var(--primary-bg);
+            border-radius: 50%;
+        }
+
+        .vertical-title {
+            position: absolute;
+            top: -40px;
+            width: 172px;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 1rem;
+            text-align: center;
+            left: 50%;
+            transform: translateX(0%);
+        }
+
+        .vertical-desc {
+            position: relative;
+            top: 20px;
+            color: #9ca3af;
+            width: 150px;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            text-align: center;
+            left: 50%;
+            transform: translateX(0%);
+        }
+
+        /* --- 3. Skills Section --- */
+        #skills .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .skill-card {
+            background-color: var(--secondary-bg);
+            padding: 20px;
+            border-radius: 8px;
+            width: 140px;
+            text-align: center;
+            transition: transform 0.3s, background-color 0.3s;
+            border: 1px solid var(--divider-color);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            background-color: color-mix(in srgb, var(--secondary-bg), var(--accent-color) 10%);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .skill-card i {
+            font-size: 3rem;
+            color: var(--accent-color);
+        }
+
+        .skill-card h3 {
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        /* --- 4. Projects Section --- */
+        #projects .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+            background: var(--secondary-bg);
+            border-radius: 10px;
+            text-align: left;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 3px solid var(--accent-color);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-info h3 {
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .project-info a {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* --- 5. Contact Section & Footer --- */
+        #contact {
+            background-color: var(--secondary-bg);
+        }
+
+        .contact-box {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .contact-box form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-box input,
+        .contact-box textarea {
+            padding: 15px;
+            border: 1px solid var(--accent-color);
+            border-radius: 6px;
+            background-color: #374151;
+            /* Darker input background */
+            color: var(--text-color);
+            font-family: var(--font-family);
+        }
+
+        .contact-box textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-box button {
+            padding: 15px 25px;
+            background-color: var(--accent-color);
+            color: var(--primary-bg);
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .contact-box button:hover {
+            background-color: color-mix(in srgb, var(--accent-color), black 10%);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background-color: var(--secondary-bg);
+            padding: 30px 20px;
+            text-align: center;
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a {
+            color: var(--accent-color);
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--text-color);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                height: auto;
+                padding: 15px 0;
+            }
+
+            nav .left {
+                margin-bottom: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 5px 10px;
+            }
+
+            .leftSection {
+                font-size: 2rem;
+                text-align: center;
+                max-width: 100%;
+            }
+
+            .first {
+                flex-direction: column-reverse;
+                padding: 60px 5vw;
+            }
+
+            .rightSection {
+                max-width: 80%;
+            }
+
+            .secondSection .box {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 100px;
+            }
+
+            .vertical {
+                height: 180px;
+                margin: 0;
+            }
+
+            .image-top {
+                left: 0;
+                transform: translateX(-50%);
+            }
+
+            .vertical-title,
+            .vertical-desc {
+                left: 50px;
+                transform: translateX(0);
+                text-align: left;
+            }
+
+            #projects .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* --- Info and Social Links --- */
+            .contact-detail {
+
+                display: flex;
+                align-items: center;
+                margin-bottom: 25px;
+            }
+
+            .contact-detail i {
+                color: var(--primary-color);
+                font-size: 1.5em;
+                width: 30px;
+            }
+
+            .contact-detail a,
+            .contact-detail span {
+                color: var(--text-color);
+                text-decoration: none;
+                margin-left: 15px;
+                transition: color 0.3s;
+            }
+
+            .contact-detail a:hover {
+                color: var(--primary-color);
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <div class="left">
+                Amar's Portfolio
+            </div>
+            <div class="right">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li> <a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li> <a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="first" id="home">
+            <div class="leftSection">
+                Hi, My name is <span class="purple">Amar</span>
+                <div>and I am a Passionate </div>
+                <span id="element"></span>
+                <div class="button">
+                    <a href="https://drive.google.com/file/d/1ByhL3HJtbq-F11d5GGMGFqEanfEZw07X/view?usp=drive_link">
+                        <button class="btn">Resume</button></a>
+                    <a href="www.linkedin.com/in/amar-more09"> <button class="btn">Visit LinkedIn</button></a>
+                </div>
+            </div>
+
+            <div class="rightSection">
+                <img src="Amar.jpeg" alt="Amar's Profile Picture">
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="about">
+            <span class="text-gray">Who I am</span>
+            <h1>About Me</h1>
+            <p style="max-width: 800px; margin: 0 auto; line-height: 1.6;">
+                I am a passionate **Full-Stack Developer** with Hands-on years of experience building Ai solutions and
+                deploying scalable web applications. My expertise spans both frontend development using **React** and
+                backend
+                backend services with **Node.js** and **Python**. I thrive in dynamic environments where I can leverage
+                my
+                skills to solve complex problems and deliver high-quality, user-centric solutions. I am committed to
+                continuous learning and keeping up with the latest industry trends.
+            </p>
+        </section>
+
+        <hr>
+
+        <section id="skills">
+            <span class="text-gray">My technical toolkit</span>
+            <h1>My Skills</h1>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <i class="fab fa-html5"></i>
+                    <h3>HTML5</h3>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-css3-alt"></i>
+                    <h3>CSS3</h3>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-js"></i>
+                    <h3>JavaScript</h3>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-react"></i>
+                    <h3>React</h3>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-node-js"></i>
+                    <h3>Node.js</h3>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-python"></i>
+                    <h3>Python</h3>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-git-alt"></i>
+                    <h3>Git</h3>
+                </div>
+                <div class="skill-card">
+                    <i class="fas fa-database"></i>
+                    <h3>SQL</h3>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-java"></i>
+                    <h3>Java</h3>
+                </div>
+                <div class="skill-card">
+                    <i class="fab fa-c"></i>
+                    <h3>C/C++</h3>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section class="secondSection" id="experience">
+            <span class="text-gray">What I have done so far</span>
+            <h1>Past Experience</h1>
+            <div class="box">
+                <div class="vertical">
+                    <i class="fas fa-laptop-code image-top"></i>
+                    <div class="vertical-title">
+                        Frontend (2021-2022)
+                    </div>
+                    <div class="vertical-desc">
+                        Focused on clean, semantic HTML and responsive CSS design for multiple client websites.
+                    </div>
+                </div>
+                <div class="vertical">
+                    <i class="fab fa-react image-top"></i>
+                    <div class="vertical-title">
+                        React Developer (2021-2022)
+                    </div>
+                    <div class="vertical-desc">
+                        Developed and maintained components for a large single-page application (SPA) using React and
+                        hooks.
+                    </div>
+                </div>
+                <div class="vertical">
+                    <i class="fas fa-server image-top"></i>
+                    <div class="vertical-title">
+                        MERN Stack (2022-2023)
+                    </div>
+                    <div class="vertical-desc">
+                        Designed RESTful APIs using Node.js/Express and managed Mongodb database schemas.
+                    </div>
+                </div>
+                <div class="vertical">
+                    <i class="fas fa-cloud image-top"></i>
+                    <div class="vertical-title">
+                        Full-Stack & AI (2023-Present)
+                    </div>
+                    <div class="vertical-desc">
+                        Integrating powerful AI into seamless, end-to-end applications.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="projects">
+            <span class="text-gray">My recent work</span>
+            <h1>My Projects</h1>
+            <hr>
+            <br>
+            <h3>Full-Stack Project</h3>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="Stock.jpg" alt="Stack Tradeing Project">
+                    <div class="project-info">
+                        <h3>Stock-Trading-App</h3>
+                        <p>Trade stocks instantly, manage your portfolio, and access real-time market data anytime,
+                            anywhere.</p>
+                        <a href="https://github.com/amarmor21/Stock-Trading-App">View Src Code &rarr;</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="Air.jpg" alt="HavenHub Project">
+                    <div class="project-info">
+                        <h3>HavenHub</h3>
+                        <p>A full-stack solution built with MERN stack, featuring user authentication, product catalog,
+                            and secure checkout.</p>
+                        <a href="https://github.com/amarmor21/HavenHub">View Src Code &rarr;</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="Chat GPT.jpg" alt="ChatGPT Project">
+                    <div class="project-info">
+                        <h3>Quantum-Quill</h3>
+                        <p>The most likely interpretations are a powerful AI writing tool or a fusion of
+                            advanced/quantum concepts with a chatbot.</p>
+                        <a href="https://github.com/amarmor21/Quantum-Quill">View Src Code &rarr;</a>
+                    </div>
+                </div>
+            </div>
+            <br>
+            <br>
+            <hr>
+            <div>
+                <br>
+                <h3>Analytics & AI-ML</h3>
+
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <img src="Ai teaching asistant.jpg" alt="AI-Teaching-Assistant Project">
+                        <div class="project-info">
+                            <h3>AI-Teaching-Assistant</h3>
+                            <p>Automating tasks and providing instant, personalized support to empower students.</p>
+                            <a href="https://github.com/amarmor21/AI-Teaching-Assistant">View Project &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <img src="Analytic.jpg" alt="Dashboard Project">
+                        <div class="project-info">
+                            <h3>Visual-Strategy-Analytics-Dashboard</h3>
+                            <p>Transforms complex data into clear, actionable visual insights for fast, strategic
+                                decision-making.
+                            </p>
+                            <a href="https://github.com/amarmor21/Dynamic-Pricing-Strategy-Analysis">View Project
+                                &rarr;</a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <img src="sonar.jpg" alt="Sonar-Mine-vs-Rock-Prediction Project">
+                        <div class="project-info">
+                            <h3>Sonar-Mine-vs-Rock-Prediction</h3>
+                            <p>A machine learning model that accurately classifies sonar signals to distinguish between
+                                mines and rocks.</p>
+                            <a href="https://github.com/amarmor21/Sonar-Mine-vs-Rock-Prediction">View Project &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="contact">
+            <span class="text-gray">Let's build something great together</span>
+            <h1>Contact</h1>
+            <div class="contact-box">
+
+            </div>
+            <div class="contact-info">
+                <h3>Contact Details</h3>
+                <br>
+                <!-- Email -->
+                <div class="contact-detail">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <span style="font-weight: 500; display: block;">Email:</span>
+                        <a href="mailto:your.email@example.com">mamar7694@gmail.com</a>
+                    </div>
+                </div>
+                <br>
+
+                <!-- Phone (Optional) -->
+                <div class="contact-detail">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <span style="font-weight: 500; display: block;">Phone:</span>
+                        <span>(+91) 8767839237</span>
+                    </div>
+                </div>
+                <br>
+
+                <!-- Location (Optional) -->
+                <div class="contact-detail">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <span style="font-weight: 500; display: block;">Location:</span>
+                        <span>Nashik, Maharashtra/India</span>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+    </main>
+    <div class="Hire">
+        <a href="https://drive.google.com/file/d/1ByhL3HJtbq-F11d5GGMGFqEanfEZw07X/view?usp=drive_link"> <button
+                class="btn">Hire Me</button></a>
+    </div>
+    <style>
+        /* --- Resume Links --- */
+        .Hire {
+            display: flex;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .Hire .btn {
+            padding: 12px;
+            background: #060949;
+            color: white;
+            border: 2px solid white;
+            border-radius: 14px;
+            font-size: 19px;
+            cursor: pointer;
+        }
+    </style>
+
+
+    <footer>
+        <div class="footer-links">
+            <!-- Social Links -->
+            <a href="www.linkedin.com/in/amar-more09"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="https://github.com/amarmor21"><i class="fab fa-github"></i> GitHub</a>
+            <a href="mamar7694@gmail.com"><i class="fas fa-envelope"></i> Email</a>
+            <a href="https://x.com/Amarmore8413891"><i class="fab fa-twitter"></i> Twitter</a>
+        </div>
+        <p>Amar's Portfolio &copy; 2024</p>
+    </footer>
+
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script>
+        var typed = new Typed('#element', {
+            strings: ['Web Developer', 'Full-Stack Developer', 'AI-Developer'],
+            typeSpeed: 50,
+            backSpeed: 30,
+            loop: true
+        });
+    </script>
+</body>
+
+</html>
